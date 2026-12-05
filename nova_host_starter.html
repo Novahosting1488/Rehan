@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>NOVA HOST — Free Minecraft Hosting</title>
+<style>
+:root{--bg:#0b1220;--panel:#121e30;--panel2:#19283d;--text:#edf4ff;--muted:#9eb0c8;--cyan:#4de1d2;--blue:#5b8cff;--line:#2a3b53}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 85% -10%,#193c52 0%,transparent 60%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px}.brand{font-weight:900;letter-spacing:1.8px;font-size:20px}.brand span{color:var(--cyan)}.pill{border:1px solid #28645f;color:var(--cyan);border-radius:99px;padding:5px 10px;font-size:12px}
+.hero{padding:30px 22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#172b40,#101a2b 65%);box-shadow:0 18px 50px #0004}.eyebrow{color:var(--cyan);font-weight:700;font-size:12px;letter-spacing:2px}.hero h1{font-size:clamp(34px,8vw,58px);line-height:1.03;margin:12px 0}.hero p{color:var(--muted);max-width:570px;margin:0 0 20px}.btn{display:inline-block;border:0;border-radius:12px;padding:12px 17px;font-weight:800;background:linear-gradient(90deg,var(--cyan),#70b7ff);color:#061321;text-decoration:none;cursor:pointer}.subbtn{background:var(--panel2);color:var(--text);border:1px solid var(--line);margin-left:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px}.card h2{font-size:17px;margin:0 0 8px}.muted{color:var(--muted)}.tag{display:inline-block;border-radius:8px;padding:3px 8px;background:#20364b;color:#a9d8ff;font-size:11px;font-weight:700}.price{font-size:28px;font-weight:900;margin:7px 0}.feature{padding:8px 0;border-bottom:1px solid var(--line);color:#c7d5e8}.feature:last-child{border:0}
+.status{display:flex;align-items:center;gap:8px;color:#f6d58b;font-size:13px}.dot{width:8px;height:8px;background:#f0bd54;border-radius:50%}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1524;color:var(--text);margin:6px 0 12px;font:inherit}label{font-size:13px;color:var(--muted)}.notice{margin-top:18px;padding:14px;border-radius:13px;background:#302817;border:1px solid #6c5429;color:#f4dfad;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.hero{padding:24px 18px}.subbtn{margin:9px 0 0;display:block;width:max-content}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="brand">NOVA <span>HOST</span></div><div class="pill">FREE HOSTING PROJECT</div></header>
+  <section class="hero">
+    <div class="eyebrow">MINECRAFT SERVER HOSTING</div>
+    <h1>Your world.<br> Your rules.</h1>
+    <p>Create your own Minecraft server experience. NOVA HOST is currently a starter demo website; real server provisioning will be connected in a later step.</p>
+    <a class="btn" href="#create">Explore dashboard</a>
+    <a class="btn subbtn" href="#plans">View plans</a>
+  </section>
+  <section class="grid" id="plans">
+    <article class="card"><span class="tag">STARTER</span><h2>Free Plan</h2><div class="price">₹0 <small class="muted">/ month</small></div><div class="feature">Java / Bedrock: planned</div><div class="feature">Server console: planned</div><div class="feature">File manager: planned</div><div class="feature">Limited resources, subject to availability</div></article>
+    <article class="card"><span class="tag">CONTROL PANEL</span><h2>Server management</h2><div class="status"><span class="dot"></span> Demo mode — no server connected</div><div class="feature">Start / stop controls</div><div class="feature">Console and logs</div><div class="feature">Backups and file manager</div><div class="feature">Player and resource overview</div></article>
+  </section>
+  <section class="card" id="create" style="margin-top:14px">
+    <h2>Create a server request</h2><p class="muted">This form is only a local preview. It does not create or host a Minecraft server yet.</p>
+    <form id="serverForm">
+      <label for="serverName">Server name</label><input id="serverName" maxlength="24" placeholder="My Survival SMP" required>
+      <label for="edition">Minecraft edition</label><select id="edition"><option>Java Edition</option><option>Bedrock Edition</option><option>Java + Bedrock (requires crossplay setup)</option></select>
+      <label for="version">Minecraft version</label><select id="version"><option>Latest stable version</option><option>1.21.x</option><option>1.20.4</option><option>Other / choose later</option></select>
+      <button class="btn" type="submit">Preview request</button>
+    </form>
+    <p id="result" class="muted" aria-live="polite"></p>
+  </section>
+  <div class="notice"><strong>Important:</strong> A free website host can publish this page, but it cannot run Minecraft server processes. To offer real hosting like Aternos, NOVA HOST will need an always-on server machine or a legitimate free compute provider, plus a secure control panel and resource limits. Never ask users for their Minecraft/Microsoft passwords.</div>
+  <footer>© NOVA HOST · Community project · Demo website</footer>
+</div>
+<script>
+document.getElementById('serverForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const name=document.getElementById('serverName').value.trim();
+ const edition=document.getElementById('edition').value;
+ const version=document.getElementById('version').value;
+ document.getElementById('result').textContent='Preview saved on this page: '+name+' · '+edition+' · '+version+'. No server has been created.';
+});
+</script>
+</body></html>
